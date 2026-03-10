@@ -1,6 +1,6 @@
 # Lipschitz Bound for AIG Circuit Complexity
 
-Reproducibility package for the Lipschitz bound on the mutation graph of 4-input Boolean functions.
+Reproducibility package for the Lipschitz bound on the mutation graph of 4-input Boolean functions. Paper link: TODO
 
 ## Result
 
