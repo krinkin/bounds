@@ -1,4 +1,4 @@
-# Lipschitz Bound for AIG Circuit Complexity
+# A Lipschitz Bound on Boolean Circuit Size Under Truth Table Perturbation
 
 Reproducibility package for the Lipschitz bound on the mutation graph of 4-input Boolean functions. Paper link: TODO
 
