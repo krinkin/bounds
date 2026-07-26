@@ -1,0 +1,60 @@
+{
+  "description": "Explicit 10-AND witness circuits for the two NPN-4 classes whose optimal AIG size was previously an upper bound. Together with the DRAT-certified UNSAT at k = 9, these close opt_AIG = 10 for both classes and complete the catalogue at 222 of 222.",
+
+  "conventions": {
+    "_read_this_first": "The circuits below are only correct under the input indexing stated here. See the warning at the end of this block.",
+    "truth_table": "A function is an integer of 2^n bits. Bit t of the integer is the value of f on row t.",
+    "input_indexing": "Variable x_j reads bit j of the row index t. So x_0 is the LEAST significant bit of t. This matches the convention of npn_rep_dec in npn4_opt_aig.csv.",
+    "node_numbering": "Nodes 1..4 are the inputs x_0..x_3. Gate i (1-based) is node 4 + i. The circuit output is the last gate.",
+    "gate_format": "Each gate is [a, pa, b, pb] and computes AND(value[a] XOR pa, value[b] XOR pb). Operands always refer to lower-numbered nodes.",
+    "output": "The circuit value is the last gate, XOR out_inv.",
+    "cost_model": "Size is the number of AND gates. Inversions are free, which is the AIG convention used throughout this repository.",
+
+    "_warning": "The input indexing matters and the failure mode is asymmetric. 0x1669 is a totally symmetric function (its value depends only on the Hamming weight of the input), so its witness verifies under ANY input ordering. 0x166b is not symmetric: it is invariant under exactly 6 of the 24 variable permutations, and if the inputs are read in reverse order (x_0 as the MOST significant bit) the same circuit computes 0x1769 instead. So if you evaluate these with the opposite bit order, 0x1669 will check out and 0x166b will not, which looks like a defect in one circuit rather than a convention mismatch. Running scripts/verify_witnesses.py avoids the question entirely."
+  },
+
+  "witnesses": [
+    {
+      "npn_rep_hex": "0x1669",
+      "npn_rep_dec": 5737,
+      "opt_aig": 10,
+      "gates": [[3, 0, 4, 0], [3, 1, 4, 1], [1, 1, 2, 1], [2, 0, 5, 1], [1, 0, 8, 0],
+                [7, 1, 9, 1], [5, 1, 6, 1], [10, 0, 11, 1], [10, 1, 11, 0], [12, 1, 13, 1]],
+      "out_inv": false,
+      "note": "Totally symmetric: f = 1 iff the input has Hamming weight 0 or 2."
+    },
+    {
+      "npn_rep_hex": "0x166b",
+      "npn_rep_dec": 5739,
+      "opt_aig": 10,
+      "gates": [[2, 0, 3, 0], [2, 1, 3, 1], [1, 0, 6, 1], [5, 1, 6, 1], [4, 1, 8, 0],
+                [4, 0, 8, 1], [9, 1, 10, 1], [1, 1, 11, 1], [7, 0, 9, 1], [12, 1, 13, 1]],
+      "out_inv": false,
+      "note": "0x1669 plus a single exception that singles out x_0 (the weight-1 row where only x_0 is set). Stabilizer is 3! = 6."
+    }
+  ],
+
+  "lower_bound_provenance": {
+    "summary": "opt_AIG >= 10 for both classes: no AIG with k <= 9 AND gates exists. Every step k = 1..9 is UNSAT with a DRAT proof checked by drat-trim.",
+    "solver": "kissat 4.0.4 (built from source)",
+    "proof_checker": "drat-trim (marijnheule, commit 2e3b2dc, built from source)",
+    "encoding_at_k9": "1273 variables, 133909 clauses",
+    "k9_proofs": [
+      {
+        "class": "0x1669",
+        "drat_bytes": 4785094117,
+        "drat_sha256": "49e125a3bb6ee732508374450f1393f58892ffe44584c5c925e2b3905f8d7762",
+        "drat_trim": "s VERIFIED",
+        "note": "Generated and checked independently on two machines (Apple M-series and an AMD EPYC pod), two separate proof generations."
+      },
+      {
+        "class": "0x166b",
+        "drat_bytes": 3871475211,
+        "drat_sha256": "10ebb75c41bf25660f6057a35cdb9c6e51a9f8556c00b9cca18a308ac0e6dd51",
+        "drat_trim": "s VERIFIED"
+      }
+    ],
+    "k1_to_k8": "16 runs (2 classes x k = 1..8), all UNSAT with 's VERIFIED'; per-run sizes and SHA-256 are recorded alongside the proofs. With k = 9 this makes the whole lower-bound chain certificate-backed, with no 'trust the solver' step.",
+    "scope": "The lower bound is exact for the AIG basis with free inversions, under the exact-synthesis encoding described above. The upper bound is the explicit circuit in this file, checkable by direct simulation."
+  }
+}

@@ -7,9 +7,9 @@ Loads npn4_opt_aig.csv and mutation_graph.json, computes |diff_opt|
 for all exact-exact edges, and verifies |diff| <= n = 4.
 
 Expected output (Table 1):
-  - 222 classes (220 exact, 2 upper bound)
-  - 987 exact-exact edges
-  - Distribution: |0|=300, |1|=414, |2|=221, |3|=45, |4|=7
+  - 222 classes (all exact)
+  - 995 exact-exact edges
+  - Distribution: |0|=301, |1|=421, |2|=221, |3|=45, |4|=7
   - Max |diff| = 4 = n
   - 0 violations
   - 7 tight edges (|diff| = 4)
