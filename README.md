@@ -8,9 +8,11 @@ Optimal AIG circuit sizes for all 222 NPN equivalence classes of 4-variable Bool
 
 ## Files
 
-- `data/npn4_opt_aig.csv` — 222 NPN-4 classes: hex representation, decimal representation, optimal AIG size, status (exact or upper bound). 220 exact, 2 upper bounds.
+- `data/npn4_opt_aig.csv` — 222 NPN-4 classes: hex representation, decimal representation, optimal AIG size, status (all exact). 222 exact, 0 upper bounds.
 - `data/mutation_graph.json` — adjacency list connecting NPN classes that differ by a single truth table bit.
+- `data/npn4_witnesses.json` — explicit 10-AND circuits for the two classes whose optimal size was previously an upper bound, with the input-indexing convention and the DRAT provenance of the matching lower bound.
 - `scripts/verify_all.py` — standalone verification script. Python 3 standard library only, no dependencies.
+- `scripts/verify_witnesses.py` — checks the two witness circuits by direct simulation. Standard library only.
 
 ## How to verify
 
@@ -19,12 +21,24 @@ python3 scripts/verify_all.py
 ```
 
 Expected output:
-- 220 exact classes, 2 upper bounds
-- 987 exact-exact mutation edges
+- 222 exact classes, 0 upper bounds
+- 995 exact-exact mutation edges
 - Max |diff_opt| = 4 = n
-- Distribution: |0|=300, |1|=414, |2|=221, |3|=45, |4|=7
+- Distribution: |0|=301, |1|=421, |2|=221, |3|=45, |4|=7
 - 0 violations
 - 7 edges achieving |diff| = n
+
+To check the two witness circuits:
+
+```
+python3 scripts/verify_witnesses.py
+```
+
+Expected output:
+- 2 witnesses, 2 verified by direct simulation
+- 0x1669: 24/24 permutations (totally symmetric)
+- 0x166b: 6/24 permutations
+- catalogue complete at 222 of 222
 
 ## License
 
