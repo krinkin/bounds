@@ -42,4 +42,4 @@ Expected output:
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE).
