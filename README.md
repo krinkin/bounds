@@ -1,6 +1,6 @@
 # Data and verification for "A Simple Constructive Bound on Circuit Size Change Under Truth Table Perturbation"
 
-**Paper:** arXiv (submitted, link to be added)
+**Paper:** [A Simple Constructive Bound on Circuit Size Change Under Truth Table Perturbation](https://arxiv.org/abs/2603.09379)
 
 ## What this contains
 
@@ -39,6 +39,12 @@ Expected output:
 - 0x1669: 24/24 permutations (totally symmetric)
 - 0x166b: 6/24 permutations
 - catalogue complete at 222 of 222
+
+## One-row edits beyond four inputs
+
+Mohamad Al-Zawahreh, [*Seven extremal one-bit edits at every input width from four onward*](https://doi.org/10.5281/zenodo.24619347) (2026). Two-page proof and circuit files for the seven four-input examples.
+
+Mohamad Al-Zawahreh, [*Nine Days on P vs NP with AI*](https://doi.org/10.5281/zenodo.24616116) (2026), Section 4. Exact maximum of $n$ additional AND gates for a one-row edit at every input width $n \ge 2$.
 
 ## License
 
